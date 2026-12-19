@@ -29,12 +29,14 @@ CORS setup.
 
 ## Commands
 
-| Command      | What it does                                   |
-| ------------ | ---------------------------------------------- |
-| `pnpm dev`   | Development server, with the proxy to the API  |
-| `pnpm test`  | Tests with Vitest and React Testing Library    |
-| `pnpm build` | Type check and production build                |
-| `pnpm lint`  | Lint with Oxlint                               |
+| Command             | What it does                                  |
+| ------------------- | --------------------------------------------- |
+| `pnpm dev`          | Development server, with the proxy to the API |
+| `pnpm test`         | Tests with Vitest and React Testing Library   |
+| `pnpm build`        | Type check and production build               |
+| `pnpm lint`         | Lint with Oxlint                              |
+| `pnpm format`       | Format with Prettier                          |
+| `pnpm format:check` | Check the format without changing files       |
 
 ## How it is organized
 

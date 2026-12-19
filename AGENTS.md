@@ -108,4 +108,7 @@ What a user reads is in Spanish; code, comments, names, this file and the README
 Library: each of those files starts with `// @vitest-environment jsdom` and replaces `dependencies.ts` with use cases
 over an in-memory repository.
 
-Commands: `pnpm install` · `pnpm dev` · `pnpm build` · `pnpm test` · `pnpm lint`.
+Commands: `pnpm install` · `pnpm dev` · `pnpm build` · `pnpm test` · `pnpm lint` · `pnpm format`.
+
+The format is Prettier's (`.prettierrc.json`), not a style to keep by hand: run `pnpm format` after changing files.
+Oxlint checks the code, not its format. `src/shared/ui/shadcn/` is left as the shadcn CLI writes it, for both.
