@@ -39,7 +39,8 @@ src/
 │     └─ index.ts                    what app/ may use: MovementsScreen
 └─ shared/
    ├─ api/                           HTTP client (fetch to /v1) and ApiError
-   └─ ui/                            UI kit: Alert, Button, ChoiceField, DataTable, TextField
+   └─ ui/                            UI kit: Alert, Button, ChoiceField, DataTable, EmptyState, Loading,
+                                     PageHeader, Section, TextField
       └─ shadcn/                     what shadcn/ui generates; only the kit imports it
 ```
 
