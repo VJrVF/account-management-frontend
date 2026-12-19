@@ -19,7 +19,10 @@ export function MovementsList({ day, currency }: MovementsListProps) {
       return <Alert tone="error" title={list.error.message} details={list.error.details} />
     case 'empty':
       return (
-        <EmptyState title="Este día todavía no tiene movimientos." description="Los que agregues aparecerán aquí." />
+        <EmptyState
+          title="Este día todavía no tiene movimientos."
+          description="Los que agregues aparecerán aquí."
+        />
       )
     case 'ready':
       return <MovementsTable rows={list.rows} />

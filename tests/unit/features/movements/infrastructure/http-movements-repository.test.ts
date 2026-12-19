@@ -7,7 +7,10 @@ import { createHttpMovementsRepository } from '@/features/movements/infrastructu
 const day = { accountNumber: '104020010', date: '2026-11-16' }
 
 function jsonResponse(status: number, body: unknown): Response {
-  return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json' },
+  })
 }
 
 describe('http movements repository', () => {
@@ -49,7 +52,12 @@ describe('http movements repository', () => {
   it('adds a movement with its amount in cents and its currency', async () => {
     fetchMock.mockResolvedValue(new Response(null, { status: 201 }))
 
-    await repository.add(day, { kind: 'DEBIT', amountInCents: 10000, currency: 'PEN', description: 'Pago' })
+    await repository.add(day, {
+      kind: 'DEBIT',
+      amountInCents: 10000,
+      currency: 'PEN',
+      description: 'Pago',
+    })
 
     const [url, init] = fetchMock.mock.calls[0]
     expect(url).toBe('/v1/account-days/104020010/2026-11-16/movements')
@@ -93,7 +101,12 @@ describe('http movements repository', () => {
       }),
     )
 
-    const failure = repository.add(day, { kind: 'CREDIT', amountInCents: 1, currency: 'PEN', description: '' })
+    const failure = repository.add(day, {
+      kind: 'CREDIT',
+      amountInCents: 1,
+      currency: 'PEN',
+      description: '',
+    })
 
     await expect(failure).rejects.toMatchObject({
       code: 'UNEXPECTED_RESPONSE',

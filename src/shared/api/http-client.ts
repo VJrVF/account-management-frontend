@@ -8,7 +8,10 @@ export interface HttpClient {
 export function createHttpClient(baseUrl: string): HttpClient {
   return {
     get<T>(path: string) {
-      return request<T>(`${baseUrl}${path}`, { method: 'GET', headers: { Accept: 'application/json' } })
+      return request<T>(`${baseUrl}${path}`, {
+        method: 'GET',
+        headers: { Accept: 'application/json' },
+      })
     },
     post<T>(path: string, body: unknown) {
       return request<T>(`${baseUrl}${path}`, {

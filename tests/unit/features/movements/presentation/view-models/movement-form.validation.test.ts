@@ -6,7 +6,10 @@ const filled: MovementFormValues = { kind: 'DEBIT', amount: '100', description: 
 
 describe('validateMovementForm', () => {
   it('turns what the user typed into the movement the api expects: cents, currency and a trimmed description', () => {
-    const result = validateMovementForm({ kind: 'DEBIT', amount: '0.29', description: '  Comisión  ' }, 'PEN')
+    const result = validateMovementForm(
+      { kind: 'DEBIT', amount: '0.29', description: '  Comisión  ' },
+      'PEN',
+    )
 
     expect(result).toEqual({
       ok: true,
@@ -19,7 +22,10 @@ describe('validateMovementForm', () => {
     ['', 'Escribe el monto en soles, por ejemplo 250.50.'],
     ['0.00', 'El monto debe ser mayor que cero.'],
   ])('rejects the amount %j', (amount, message) => {
-    expect(validateMovementForm({ ...filled, amount }, 'PEN')).toEqual({ ok: false, errors: { amount: message } })
+    expect(validateMovementForm({ ...filled, amount }, 'PEN')).toEqual({
+      ok: false,
+      errors: { amount: message },
+    })
   })
 
   it.each([

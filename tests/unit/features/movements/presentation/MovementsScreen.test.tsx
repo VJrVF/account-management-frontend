@@ -20,8 +20,10 @@ const repository = vi.hoisted(() => {
 })
 
 vi.mock('@/features/movements/dependencies', async () => {
-  const { makeListMovements } = await import('@/features/movements/application/use-cases/list-movements')
-  const { makeAddMovement } = await import('@/features/movements/application/use-cases/add-movement')
+  const { makeListMovements } =
+    await import('@/features/movements/application/use-cases/list-movements')
+  const { makeAddMovement } =
+    await import('@/features/movements/application/use-cases/add-movement')
   return { listMovements: makeListMovements(repository), addMovement: makeAddMovement(repository) }
 })
 
@@ -48,7 +50,11 @@ function rowsOf(table: HTMLElement) {
     )
 }
 
-async function fillForm(user: ReturnType<typeof userEvent.setup>, amount: string, description: string) {
+async function fillForm(
+  user: ReturnType<typeof userEvent.setup>,
+  amount: string,
+  description: string,
+) {
   await user.type(screen.getByLabelText('Monto en soles'), amount)
   await user.type(screen.getByLabelText('Descripción'), description)
   await user.click(screen.getByRole('button', { name: 'Agregar movimiento' }))
@@ -127,14 +133,18 @@ describe('MovementsScreen', () => {
     })
 
     it('shows the message of the api when it rejects the movement, and keeps what the user typed', async () => {
-      repository.add.mockRejectedValueOnce(new ApiError('DAY_CLOSED', 'El día ya está cerrado: no admite cambios.'))
+      repository.add.mockRejectedValueOnce(
+        new ApiError('DAY_CLOSED', 'El día ya está cerrado: no admite cambios.'),
+      )
       const user = userEvent.setup()
       renderScreen()
       await screen.findByText('Este día todavía no tiene movimientos.')
 
       await fillForm(user, '250', 'Cobranza')
 
-      expect(await screen.findByRole('alert')).toHaveTextContent('El día ya está cerrado: no admite cambios.')
+      expect(await screen.findByRole('alert')).toHaveTextContent(
+        'El día ya está cerrado: no admite cambios.',
+      )
       expect(screen.getByLabelText('Monto en soles')).toHaveValue('250')
       expect(screen.getByRole('button', { name: 'Agregar movimiento' })).toBeEnabled()
     })
@@ -149,7 +159,9 @@ describe('MovementsScreen', () => {
       expect(screen.getByLabelText('Monto en soles')).toHaveAccessibleDescription(
         'Escribe el monto en soles, por ejemplo 250.50.',
       )
-      expect(screen.getByLabelText('Descripción')).toHaveAccessibleDescription('Escribe una descripción.')
+      expect(screen.getByLabelText('Descripción')).toHaveAccessibleDescription(
+        'Escribe una descripción.',
+      )
       expect(repository.add).not.toHaveBeenCalled()
     })
   })

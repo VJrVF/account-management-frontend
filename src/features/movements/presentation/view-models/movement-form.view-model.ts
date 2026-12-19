@@ -16,7 +16,11 @@ export interface MovementFormState {
 
 export type MovementFormAction =
   | {
-      [Field in keyof MovementFormValues]: { type: 'changed'; field: Field; value: MovementFormValues[Field] }
+      [Field in keyof MovementFormValues]: {
+        type: 'changed'
+        field: Field
+        value: MovementFormValues[Field]
+      }
     }[keyof MovementFormValues]
   | { type: 'rejected'; errors: MovementFormErrors }
   | { type: 'reset' }
@@ -27,7 +31,10 @@ export const initialMovementFormState: MovementFormState = {
 }
 
 /** A pure reducer, so React only holds the state with `useReducer`. */
-export function movementFormReducer(state: MovementFormState, action: MovementFormAction): MovementFormState {
+export function movementFormReducer(
+  state: MovementFormState,
+  action: MovementFormAction,
+): MovementFormState {
   switch (action.type) {
     case 'changed':
       // Editing a field clears its error.

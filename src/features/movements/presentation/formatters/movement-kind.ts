@@ -7,4 +7,7 @@ export function formatMovementKind(kind: MovementKind): string {
 }
 
 /** The options of the kind picker. */
-export const MOVEMENT_KIND_OPTIONS = MOVEMENT_KINDS.map((kind) => ({ value: kind, label: formatMovementKind(kind) }))
+export const MOVEMENT_KIND_OPTIONS = MOVEMENT_KINDS.map((kind) => ({
+  value: kind,
+  label: formatMovementKind(kind),
+}))

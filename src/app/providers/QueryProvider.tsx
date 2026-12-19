@@ -7,6 +7,8 @@ export interface QueryProviderProps {
 
 export function QueryProvider({ children }: QueryProviderProps) {
   // Retrying does not fix an API error, such as a missing day: show it at once.
-  const [queryClient] = useState(() => new QueryClient({ defaultOptions: { queries: { retry: false } } }))
+  const [queryClient] = useState(
+    () => new QueryClient({ defaultOptions: { queries: { retry: false } } }),
+  )
   return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
 }

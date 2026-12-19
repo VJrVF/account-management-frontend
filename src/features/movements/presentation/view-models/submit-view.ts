@@ -1,7 +1,8 @@
 import { type ErrorView, toErrorView } from './error-view'
 
 /** What a form shows about sending. */
-export type SubmitView = { status: 'idle' } | { status: 'submitting' } | { status: 'error'; error: ErrorView }
+export type SubmitView =
+  { status: 'idle' } | { status: 'submitting' } | { status: 'error'; error: ErrorView }
 
 /** What this view reads from a mutation; the result of `useMutation` fits it. */
 export interface MutationState {

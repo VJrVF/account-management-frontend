@@ -45,7 +45,12 @@ export function ChoiceField<T extends string>({
         {options.map((option) => {
           const optionId = `${id}-${option.value}`
           return (
-            <Field key={option.value} orientation="horizontal" data-disabled={disabled || undefined} className="w-auto">
+            <Field
+              key={option.value}
+              orientation="horizontal"
+              data-disabled={disabled || undefined}
+              className="w-auto"
+            >
               <RadioGroupItem id={optionId} value={option.value} />
               <FieldLabel htmlFor={optionId} className="font-normal">
                 {option.label}

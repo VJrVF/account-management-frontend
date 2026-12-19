@@ -8,7 +8,10 @@ export interface AlertProps {
   details?: readonly string[]
 }
 
-const variants = { neutral: 'default', error: 'destructive' } as const satisfies Record<AlertTone, string>
+const variants = { neutral: 'default', error: 'destructive' } as const satisfies Record<
+  AlertTone,
+  string
+>
 
 // An error interrupts the screen reader; a neutral notice waits its turn.
 const roles = { neutral: 'status', error: 'alert' } as const satisfies Record<AlertTone, string>

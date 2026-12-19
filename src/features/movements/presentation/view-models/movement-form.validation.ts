@@ -4,10 +4,14 @@ import type { MovementFormErrors, MovementFormValues } from './movement-form.vie
 
 const DESCRIPTION_MAX_LENGTH = 200
 
-export type MovementFormValidation = { ok: true; movement: NewMovement } | { ok: false; errors: MovementFormErrors }
+export type MovementFormValidation =
+  { ok: true; movement: NewMovement } | { ok: false; errors: MovementFormErrors }
 
 /** Only catches what the API would reject as malformed; the business rules stay in the API. */
-export function validateMovementForm(values: MovementFormValues, currency: string): MovementFormValidation {
+export function validateMovementForm(
+  values: MovementFormValues,
+  currency: string,
+): MovementFormValidation {
   const amountInCents = parseMoney(values.amount)
   const description = values.description.trim()
   const errors: MovementFormErrors = {}

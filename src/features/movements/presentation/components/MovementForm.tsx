@@ -2,7 +2,10 @@ import type { FormEvent } from 'react'
 import { Alert, Button, ChoiceField, TextField } from '@/shared/ui'
 import type { MovementKind } from '../../domain/movement'
 import { MOVEMENT_KIND_OPTIONS } from '../formatters/movement-kind'
-import type { MovementFormErrors, MovementFormValues } from '../view-models/movement-form.view-model'
+import type {
+  MovementFormErrors,
+  MovementFormValues,
+} from '../view-models/movement-form.view-model'
 import type { SubmitView } from '../view-models/submit-view'
 
 export interface MovementFormProps {
@@ -57,7 +60,9 @@ export function MovementForm({
         error={errors.description}
         disabled={submitting}
       />
-      {submit.status === 'error' && <Alert tone="error" title={submit.error.message} details={submit.error.details} />}
+      {submit.status === 'error' && (
+        <Alert tone="error" title={submit.error.message} details={submit.error.details} />
+      )}
       <div>
         <Button type="submit" disabled={submitting}>
           {submitting ? 'Agregando…' : 'Agregar movimiento'}

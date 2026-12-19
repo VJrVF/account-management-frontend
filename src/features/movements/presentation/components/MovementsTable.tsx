@@ -13,5 +13,12 @@ export interface MovementsTableProps {
 
 /** Shows rows already formatted as text. */
 export function MovementsTable({ rows }: MovementsTableProps) {
-  return <DataTable label="Movimientos del día" columns={columns} rows={rows} rowKey={(row) => row.key} />
+  return (
+    <DataTable
+      label="Movimientos del día"
+      columns={columns}
+      rows={rows}
+      rowKey={(row) => row.key}
+    />
+  )
 }

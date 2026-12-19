@@ -11,7 +11,10 @@ export interface MovementsScreenProps {
 export function MovementsScreen({ day, currency }: MovementsScreenProps) {
   return (
     <div className="grid gap-6">
-      <PageHeader title="Movimientos del día" subtitle={`Cuenta ${day.accountNumber} · ${day.date}`} />
+      <PageHeader
+        title="Movimientos del día"
+        subtitle={`Cuenta ${day.accountNumber} · ${day.date}`}
+      />
       <Section title="Nuevo movimiento">
         <AddMovement day={day} currency={currency} />
       </Section>
