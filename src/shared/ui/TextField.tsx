@@ -1,6 +1,6 @@
 import { useId } from 'react'
+import { Field, FieldError, FieldLabel } from './shadcn/field'
 import { Input } from './shadcn/input'
-import { Label } from './shadcn/label'
 
 export interface TextFieldProps {
   label: string
@@ -25,8 +25,8 @@ export function TextField({
   const errorId = `${id}-error`
 
   return (
-    <div className="grid gap-2">
-      <Label htmlFor={id}>{label}</Label>
+    <Field data-invalid={error ? true : undefined} data-disabled={disabled || undefined}>
+      <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <Input
         id={id}
         value={value}
@@ -37,11 +37,7 @@ export function TextField({
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
       />
-      {error && (
-        <p id={errorId} className="text-sm text-destructive">
-          {error}
-        </p>
-      )}
-    </div>
+      {error && <FieldError id={errorId}>{error}</FieldError>}
+    </Field>
   )
 }

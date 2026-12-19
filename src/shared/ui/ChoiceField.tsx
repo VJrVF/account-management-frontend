@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { Label } from './shadcn/label'
+import { Field, FieldLabel, FieldLegend, FieldSet } from './shadcn/field'
 import { RadioGroup, RadioGroupItem } from './shadcn/radio-group'
 
 export interface ChoiceOption<T extends string> {
@@ -23,7 +23,7 @@ export function ChoiceField<T extends string>({
   disabled = false,
 }: ChoiceFieldProps<T>) {
   const id = useId()
-  const labelId = `${id}-label`
+  const legendId = `${id}-legend`
 
   const select = (next: string) => {
     const option = options.find((candidate) => candidate.value === next)
@@ -31,12 +31,12 @@ export function ChoiceField<T extends string>({
   }
 
   return (
-    <div className="grid gap-2">
-      <span id={labelId} className="text-sm leading-none font-medium">
+    <FieldSet>
+      <FieldLegend id={legendId} variant="label">
         {label}
-      </span>
+      </FieldLegend>
       <RadioGroup
-        aria-labelledby={labelId}
+        aria-labelledby={legendId}
         value={value}
         onValueChange={select}
         disabled={disabled}
@@ -45,13 +45,15 @@ export function ChoiceField<T extends string>({
         {options.map((option) => {
           const optionId = `${id}-${option.value}`
           return (
-            <div key={option.value} className="flex items-center gap-2">
+            <Field key={option.value} orientation="horizontal" data-disabled={disabled || undefined} className="w-auto">
               <RadioGroupItem id={optionId} value={option.value} />
-              <Label htmlFor={optionId}>{option.label}</Label>
-            </div>
+              <FieldLabel htmlFor={optionId} className="font-normal">
+                {option.label}
+              </FieldLabel>
+            </Field>
           )
         })}
       </RadioGroup>
-    </div>
+    </FieldSet>
   )
 }
