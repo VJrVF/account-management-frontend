@@ -29,8 +29,8 @@ src/
 │     ├─ infrastructure/
 │     │  └─ http-movements-repository.ts   the port over HTTP: routes and DTO → domain
 │     ├─ presentation/
-│     │  ├─ view-models/             plain TS: state of the list and of the form
-│     │  ├─ formatters/              plain TS: soles ⇄ cents and text to display
+│     │  ├─ view-models/             plain TS: state of the list and of the form, its validation, how sending shows
+│     │  ├─ formatters/              plain TS: soles ⇄ cents and the names of the kinds of movement
 │     │  ├─ hooks/                   React and TanStack Query: thin adapters
 │     │  ├─ components/              only display: MovementsTable, MovementForm
 │     │  ├─ containers/              hold state: MovementsList, AddMovement
@@ -52,7 +52,13 @@ the logic out of React.
 ## What depends on what
 
 - `domain/` imports nothing, and `application/` imports only `domain/`.
-- `infrastructure/` implements the ports of `application/` with `shared/api/`. Only `dependencies.ts` knows it.
+- The adapters sit on both sides of `application/`. `infrastructure/` is the outbound one: it implements the ports of
+  `application/` with `shared/api/`, and only `dependencies.ts` knows it. `presentation/` is the inbound one: the UI
+  calls the use cases through `hooks/`. The hooks never see HTTP, so they do not belong in `infrastructure/`; there,
+  the two folders would import each other, since the hooks return what `view-models/` builds and the containers use
+  them.
+- `dependencies.ts` sits at the root of the feature, outside the layers, because it is the only file that imports
+  `application/`, `infrastructure/` and `shared/api/` at once.
 - In `presentation/`, `view-models/` and `formatters/` are plain TypeScript: they import neither React, TanStack Query
   nor the UI, and they are tested without rendering.
 - `hooks/` is the only place in the feature that uses TanStack Query and calls the use cases, which it takes from
@@ -60,14 +66,15 @@ the logic out of React.
   `useQuery` and returns the state that `view-models/` builds; `use-add-movement` uses `useMutation` and invalidates the
   list; `use-movement-form` keeps the form with `useReducer` over the reducer from `view-models/`. If a hook starts to
   decide something, that decision moves to `view-models/`.
-- `components/` receive everything through props. `containers/` use the hooks and choose which component to show.
+- `components/` receive their data and callbacks through props; from `view-models/` and `formatters/` they take only
+  types and fixed lists. `containers/` use the hooks and choose which component to show.
 - Features and `app/` take the UI only from `@/shared/ui`. Only the adapters in `shared/ui/` import
   `shared/ui/shadcn/` or `radix-ui`.
 - `app/` uses only the `index.ts` of the feature.
 
 If TanStack Query were replaced, `hooks/` and `app/providers/` would change, and nothing else. If shadcn/ui were
-replaced by another library, such as Material UI, the adapters in `shared/ui/` would be rewritten and `shared/ui/shadcn/`
-deleted along with its theme in `app/index.css`; the features would not change.
+replaced by another library, such as Material UI, the adapters in `shared/ui/` would be rewritten and
+`shared/ui/shadcn/` deleted along with its theme in `app/index.css`; the features would not change.
 
 ## Decisions
 
