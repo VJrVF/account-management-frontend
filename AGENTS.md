@@ -103,10 +103,11 @@ suggests the message. A change is ready when `pnpm build` and `pnpm test` pass.
 
 What a user reads is in Spanish; code, comments, names, this file and the README are in English.
 
-`view-models/`, `formatters/` and the HTTP repository (with a mocked `fetch`) are tested without rendering, in the
-`node` environment of Vitest, which is the default. The containers and the screen are tested with React Testing
-Library: each of those files starts with `// @vitest-environment jsdom` and replaces `dependencies.ts` with use cases
-over an in-memory repository.
+Tests live in `tests/unit/`, at the same path as the file they test in `src/`, and import it through `@/`; the setup of
+Vitest is `tests/setup.ts`. `view-models/`, `formatters/` and the HTTP repository (with a mocked `fetch`) are tested
+without rendering, in the `node` environment of Vitest, which is the default. The containers and the screen are tested
+with React Testing Library: each of those files starts with `// @vitest-environment jsdom` and replaces
+`dependencies.ts` with use cases over an in-memory repository.
 
 Commands: `pnpm install` · `pnpm dev` · `pnpm build` · `pnpm test` · `pnpm lint` · `pnpm format`.
 

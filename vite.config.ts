@@ -17,6 +17,6 @@ export default defineConfig({
     // Logic is tested in plain Node. A test that renders React starts with
     // `// @vitest-environment jsdom` to get a simulated browser.
     environment: 'node',
-    setupFiles: ['./src/test/setup.ts'],
+    setupFiles: ['./tests/setup.ts'],
   },
 })
